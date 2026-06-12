@@ -1,0 +1,114 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Orbitron:wght@500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: dark;
+  color: #e2e8f0;
+  background-color: #0b1120;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  min-width: 1440px;
+  overflow: hidden;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+@layer components {
+  .ctrl-btn {
+    @apply px-3 py-1.5 rounded text-sm font-medium transition-all duration-150 border border-transparent;
+  }
+  .ctrl-btn-primary {
+    @apply ctrl-btn bg-ctrl-accent text-white hover:bg-blue-600 shadow-glow-blue;
+  }
+  .ctrl-btn-success {
+    @apply ctrl-btn bg-ctrl-success/90 text-white hover:bg-ctrl-success;
+  }
+  .ctrl-btn-warning {
+    @apply ctrl-btn bg-ctrl-warning/90 text-white hover:bg-ctrl-warning;
+  }
+  .ctrl-btn-danger {
+    @apply ctrl-btn bg-ctrl-danger/90 text-white hover:bg-ctrl-danger;
+  }
+  .ctrl-btn-ghost {
+    @apply ctrl-btn bg-transparent text-ctrl-text-dim border-ctrl-border hover:bg-ctrl-card hover:text-ctrl-text;
+  }
+  .ctrl-card {
+    @apply bg-ctrl-card border border-ctrl-border rounded-lg;
+  }
+  .ctrl-input {
+    @apply bg-ctrl-bg border border-ctrl-border rounded px-3 py-1.5 text-sm text-ctrl-text placeholder-ctrl-muted focus:outline-none focus:border-ctrl-accent focus:ring-1 focus:ring-ctrl-accent/40 transition-colors;
+  }
+  .ctrl-select {
+    @apply ctrl-input pr-8 appearance-none bg-no-repeat bg-right;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-position: calc(100% - 10px) center;
+  }
+  .ctrl-badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium;
+  }
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(59, 130, 246, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(59, 130, 246, 0.05) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .glass-panel {
+    @apply bg-ctrl-panel/80 backdrop-blur-md border border-ctrl-border/60;
+  }
+}
+
+.scanline::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 0%, rgba(59, 130, 246, 0.08) 50%, transparent 100%);
+  animation: scan 3s linear infinite;
+  pointer-events: none;
+}
+
+.corner-decoration::before,
+.corner-decoration::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: #3b82f6;
+  border-style: solid;
+}
+.corner-decoration::before {
+  top: -1px;
+  left: -1px;
+  border-width: 2px 0 0 2px;
+}
+.corner-decoration::after {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 2px 2px 0;
+}
